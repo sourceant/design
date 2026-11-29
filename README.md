@@ -11,11 +11,16 @@ notices the two products no longer look like one.
 
 Tokens, and the pieces a screen is assembled from: `Avatar`, `Badge`, `Button`,
 `Canvas`, `CanvasCard`, `Card`, `Field`, `Input`, `ItemCard`, `Logo`, `Modal`,
-`GlobalSearch`, `PageHead`, `Select`, `Table`, `Tabs`, `Textarea`, and `CodeGraph`. `src/index.js` is the list that is actually true.
+`GlobalSearch`, `PageHead`, `Select`, `Table`, `Tabs`, `Textarea`, `CodeGraph`,
+`CodeView` and `Diff`. `src/index.js` is the list that is actually true.
 
 Nothing that knows what a workspace, a review or a proposal is. Those belong to
 whichever application has them, and a package that grew to hold them would be
-that application wearing a different name.
+that application wearing a different name. The one exception is
+`@sourceant/design/specs`: a Flowspec spec reads the same in the web dashboard
+and on a developer's machine, so its screens are drawn once, here. They never
+fetch anything; the application hands them data and, for the assistant, the
+calls that reach its conversation.
 
 ## Using it
 
@@ -62,6 +67,34 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@sourceant/design'] },
 })
 ```
+
+## Code
+
+`CodeView` shows a whole file and `Diff` shows a patch. Both colour code by the
+file's extension with Shiki, which is a peer dependency, including Flowspec
+(`.flow`). `highlight(path, code)` gives the same tokens to a screen that draws
+its own lines. Every row of the new side carries `id="L<n>"`, so a link can land
+on it:
+
+```vue
+<CodeView path="checkout.flow" :source="spec.source" :remarks="diagnostics" />
+<Diff path="src/app.py" change="modified" :patch="file.patch" :notes="notes" />
+```
+
+A `Diff` given only `patch` and `notes` looks as it did before, without colour.
+
+## Specs
+
+```js
+import { SpecPlayer, SpecAssistant, filters, approval } from '@sourceant/design/specs'
+```
+
+`SpecPlayer` plays a scenario as a map, a sequence or a state machine.
+`SpecDocument`, `SpecReview`, `SpecFinding`, `SpecCode` and `SpecRef` show the
+rest of a spec. `SpecAssistant` takes a `service` with `conversation`, `say`
+and `revert`, so each application points it at its own backend. The model
+(`@sourceant/design/specs/model`) holds the types and what the screens decide:
+which filters to offer, why approval is closed, what to suggest asking.
 
 ## Themes
 

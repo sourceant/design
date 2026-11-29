@@ -16,6 +16,11 @@
   ],
   "exports": {
     ".": "./src/index.js",
+    "./specs": "./src/specs/index.js",
+    "./specs/model": "./src/specs/model.ts",
+    "./specs/visuals": "./src/specs/visuals.ts",
+    "./specs/film": "./src/specs/film.ts",
+    "./highlight": "./src/lib/highlight.ts",
     "./tokens.css": "./src/styles/tokens.css",
     "./tailwind": "./tailwind-preset.js",
     "./*": "./src/*"
@@ -33,6 +38,7 @@
     "d3-force-3d": "^3.0.6",
     "force-graph": "^1.51.4",
     "lucide-vue-next": "^0.563.0",
+    "shiki": "^4.4.3",
     "markdown-it": "^15.0.1",
     "tailwind-merge": "^3.4.0",
     "three-spritetext": "^1.10.0",
@@ -40,6 +46,7 @@
   },
   "devDependencies": {
     "@vue-flow/core": "^1.48.2",
+    "shiki": "4.4.3",
     "vitest": "^4.1.12"
   },
   "scripts": {
