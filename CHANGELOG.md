@@ -11,6 +11,17 @@ Everything from 0.3.0 keeps working unchanged.
 
 ### Added
 
+- `CodeView`, a whole file numbered and coloured by its language, with
+  remarks beside a line
+- `Diff` takes `path` and `change`: it then heads itself with the file and
+  what changed, colours the code, shows a new file without marking every line,
+  and can hide its notes
+- `highlight`, `languageOf`, `rowsOf` and `statsOf`, for a screen that draws
+  code itself. Needs `shiki` as a peer
+- A Flowspec grammar, so `.flow` sources are coloured
+- `@sourceant/design/specs`: the spec player, sequence, document, review,
+  findings, code links, references and assistant, with the model they share
+- `Composer`, the message box with mentions and attached files
 - `Canvas`, cards in named columns with lines between the ones that relate.
   The same data draws the same picture on every visit, and a card the reader
   drags stays where it was left. Needs `@vue-flow/core` as a peer

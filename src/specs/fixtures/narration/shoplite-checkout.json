@@ -1,0 +1,509 @@
+{
+ "status": "success",
+ "message": "Request was successful",
+ "data": {
+  "revision": "90d44c6c67f4a9800b8850ced7cf7624e78db3a49a53a862ae68043bb2c998d5",
+  "state": "ready",
+  "voice": "openai:kokoro:af_heart",
+  "runs": {
+   "HappyPath": [
+    {
+     "key": "title",
+     "text": "In this scenario, the Customer pays on the first try after clicking pay on the cart page.",
+     "clip": "HappyPath.title.07bba9f7d7bf",
+     "seconds": 2.71
+    },
+    {
+     "key": "e0",
+     "text": "The Customer submits their cart and payment details to the Web App.",
+     "clip": "HappyPath.e0.deed77501a54",
+     "seconds": 2.71
+    },
+    {
+     "key": "e1",
+     "text": "The Web App checks if the cart total is zero. No, the cart has a balance.",
+     "clip": "HappyPath.e1.fc9ff64ff385",
+     "seconds": 2.71
+    },
+    {
+     "key": "e2",
+     "text": "The Web App sends the cart information to the Order Service to create an order.",
+     "clip": "HappyPath.e2.2c4a2f7140e0",
+     "seconds": 2.71
+    },
+    {
+     "key": "e3",
+     "text": "The Order Service checks if any item is out of stock. It finds that everything is available.",
+     "clip": "HappyPath.e3.ddb40708df33",
+     "seconds": 2.71
+    },
+    {
+     "key": "e4",
+     "text": "The Order Service tells Inventory to reserve stock for every item in the order.",
+     "clip": "HappyPath.e4.e1f71b4a7400",
+     "seconds": 2.71
+    },
+    {
+     "key": "e5",
+     "text": "The Order Service asks the Payment Gateway to charge the order total to the customer's card.",
+     "clip": "HappyPath.e5.1752fb3944c1",
+     "seconds": 2.71
+    },
+    {
+     "key": "e6",
+     "text": "The Payment Gateway sends a confirmation of the payment back to the Order Service.",
+     "clip": "HappyPath.e6.656f2394b644",
+     "seconds": 2.71
+    },
+    {
+     "key": "e7",
+     "text": "The Order Service requests that the Mailer send an order confirmation email.",
+     "clip": "HappyPath.e7.855423d40c97",
+     "seconds": 2.71
+    },
+    {
+     "key": "e8",
+     "text": "The Mailer sends the order confirmation email to the Customer.",
+     "clip": "HappyPath.e8.cda6394d2644",
+     "seconds": 2.71
+    },
+    {
+     "key": "e9",
+     "text": "The Order Service returns the order number to the Web App.",
+     "clip": "HappyPath.e9.9fe8f0847693",
+     "seconds": 2.71
+    },
+    {
+     "key": "e10",
+     "text": "The Web App displays the order confirmation page to the Customer.",
+     "clip": "HappyPath.e10.7a043ff4cf1a",
+     "seconds": 2.71
+    },
+    {
+     "key": "e11",
+     "text": "The checkout is successful. The order is paid, items are reserved, and the customer is notified.",
+     "clip": "HappyPath.e11.1e7f0d038441",
+     "seconds": 2.71
+    }
+   ],
+   "EmptyCart": [
+    {
+     "key": "title",
+     "text": "The customer attempts to pay for an empty cart by clicking Pay on the cart page.",
+     "clip": "EmptyCart.title.149e0b784c57",
+     "seconds": 2.71
+    },
+    {
+     "key": "e0",
+     "text": "The customer submits their cart and payment details through the Web App.",
+     "clip": "EmptyCart.e0.a4d401fe85b9",
+     "seconds": 2.71
+    },
+    {
+     "key": "e1",
+     "text": "Does the Web App find that the cart total is zero? Yes, it does.",
+     "clip": "EmptyCart.e1.52e152071349",
+     "seconds": 2.71
+    },
+    {
+     "key": "e2",
+     "text": "The Web App informs the customer that an empty cart cannot be processed for payment.",
+     "clip": "EmptyCart.e2.59b6501734f1",
+     "seconds": 2.71
+    },
+    {
+     "key": "e3",
+     "text": "No order is created, and the process ends.",
+     "clip": "EmptyCart.e3.2a4e41d4ee66",
+     "seconds": 2.71
+    }
+   ],
+   "OutOfStock": [
+    {
+     "key": "title",
+     "text": "We see what happens when an item runs out before payment after the customer clicks pay on the cart page.",
+     "clip": "OutOfStock.title.fc563d313c33",
+     "seconds": 2.71
+    },
+    {
+     "key": "e0",
+     "text": "The customer submits their cart and payment details to the web app.",
+     "clip": "OutOfStock.e0.b1eb6817a067",
+     "seconds": 2.71
+    },
+    {
+     "key": "e1",
+     "text": "Does the web app find that the cart total is zero? No, it has a balance to process.",
+     "clip": "OutOfStock.e1.0a31965ffd29",
+     "seconds": 2.71
+    },
+    {
+     "key": "e2",
+     "text": "The web app asks the order service to create an order from the items in the cart.",
+     "clip": "OutOfStock.e2.57bf322b78e2",
+     "seconds": 2.71
+    },
+    {
+     "key": "e3",
+     "text": "Does the order service find that an item is out of stock? Yes, it discovers an item is unavailable.",
+     "clip": "OutOfStock.e3.a58f6adadf23",
+     "seconds": 2.71
+    },
+    {
+     "key": "e4",
+     "text": "The order service cancels the order and notifies the web app.",
+     "clip": "OutOfStock.e4.dcbbaef54732",
+     "seconds": 2.71
+    },
+    {
+     "key": "e5",
+     "text": "The web app shows the customer which items are out of stock.",
+     "clip": "OutOfStock.e5.9935a06ad59c",
+     "seconds": 2.71
+    },
+    {
+     "key": "e6",
+     "text": "The process finishes with no order placed and no money taken.",
+     "clip": "OutOfStock.e6.9407065de9aa",
+     "seconds": 2.71
+    }
+   ],
+   "RetryThenPay": [
+    {
+     "key": "title",
+     "text": "In this scenario, the first card is declined but the second works after the customer clicks pay.",
+     "clip": "RetryThenPay.title.bb294c716766",
+     "seconds": 2.71
+    },
+    {
+     "key": "e0",
+     "text": "The Customer submits their cart and payment details through the Web App.",
+     "clip": "RetryThenPay.e0.e5db416adc28",
+     "seconds": 2.71
+    },
+    {
+     "key": "e1",
+     "text": "Does the Web App find that the cart total is zero? No.",
+     "clip": "RetryThenPay.e1.85fe9bfce1db",
+     "seconds": 2.71
+    },
+    {
+     "key": "e2",
+     "text": "The Web App asks the Order Service to create an order from the cart.",
+     "clip": "RetryThenPay.e2.1ff37a86f908",
+     "seconds": 2.71
+    },
+    {
+     "key": "e3",
+     "text": "Does the Order Service find any item out of stock? No.",
+     "clip": "RetryThenPay.e3.62ad1dacf23e",
+     "seconds": 2.71
+    },
+    {
+     "key": "e4",
+     "text": "The Order Service reserves stock for every item with the Inventory service.",
+     "clip": "RetryThenPay.e4.e3195ed0730d",
+     "seconds": 2.71
+    },
+    {
+     "key": "e5",
+     "text": "The Order Service charges the order total to the card through the Payment Gateway.",
+     "clip": "RetryThenPay.e5.490fc2ff9da7",
+     "seconds": 2.71
+    },
+    {
+     "key": "e6",
+     "text": "The Payment Gateway replies that the card was declined.",
+     "clip": "RetryThenPay.e6.759c95f2e633",
+     "seconds": 2.71
+    },
+    {
+     "key": "e7",
+     "text": "The Order Service reports the decline reason back to the Web App.",
+     "clip": "RetryThenPay.e7.50c686e88be5",
+     "seconds": 2.71
+    },
+    {
+     "key": "e8",
+     "text": "Does the Customer have payment attempts left? Yes.",
+     "clip": "RetryThenPay.e8.5faf2751f673",
+     "seconds": 2.71
+    },
+    {
+     "key": "e9",
+     "text": "The Web App asks the Customer to provide another payment method.",
+     "clip": "RetryThenPay.e9.02f51c2cf5a6",
+     "seconds": 2.71
+    },
+    {
+     "key": "e10",
+     "text": "The Order Service goes back to the charging step.",
+     "clip": "RetryThenPay.e10.1e070e7fea98",
+     "seconds": 2.71
+    },
+    {
+     "key": "e11",
+     "text": "The Order Service attempts to charge the order total to the card with the Payment Gateway again.",
+     "clip": "RetryThenPay.e11.a65b080beabd",
+     "seconds": 2.71
+    },
+    {
+     "key": "e12",
+     "text": "The Payment Gateway confirms the payment.",
+     "clip": "RetryThenPay.e12.25df28aefe0e",
+     "seconds": 2.71
+    },
+    {
+     "key": "e13",
+     "text": "The Order Service requests an order confirmation email from the Mailer.",
+     "clip": "RetryThenPay.e13.25e0d8f91c9c",
+     "seconds": 2.71
+    },
+    {
+     "key": "e14",
+     "text": "The Mailer sends the order confirmation email to the Customer.",
+     "clip": "RetryThenPay.e14.cda6394d2644",
+     "seconds": 2.71
+    },
+    {
+     "key": "e15",
+     "text": "The Order Service returns the order number to the Web App.",
+     "clip": "RetryThenPay.e15.9fe8f0847693",
+     "seconds": 2.71
+    },
+    {
+     "key": "e16",
+     "text": "The Web App shows the order confirmation page to the Customer.",
+     "clip": "RetryThenPay.e16.f6eeb344a501",
+     "seconds": 2.71
+    },
+    {
+     "key": "e17",
+     "text": "The order is now paid, stock is reserved, and the customer has their confirmation.",
+     "clip": "RetryThenPay.e17.c3c63f4a4bb4",
+     "seconds": 2.71
+    }
+   ],
+   "ThreeDeclines": [
+    {
+     "key": "title",
+     "text": "In this scenario, every card is declined after the customer clicks pay on the cart page.",
+     "clip": "ThreeDeclines.title.692dd308c2a0",
+     "seconds": 2.71
+    },
+    {
+     "key": "e0",
+     "text": "The customer submits their cart and payment details to the web app.",
+     "clip": "ThreeDeclines.e0.b1eb6817a067",
+     "seconds": 2.71
+    },
+    {
+     "key": "e1",
+     "text": "Is the cart total zero? The web app finds that it is not.",
+     "clip": "ThreeDeclines.e1.6d0e91a26802",
+     "seconds": 2.71
+    },
+    {
+     "key": "e2",
+     "text": "The web app tells the order service to create an order from the cart.",
+     "clip": "ThreeDeclines.e2.f0ea8d4c6bc2",
+     "seconds": 2.71
+    },
+    {
+     "key": "e3",
+     "text": "Are any items out of stock? The order service confirms all items are available.",
+     "clip": "ThreeDeclines.e3.0f9221a08245",
+     "seconds": 2.71
+    },
+    {
+     "key": "e4",
+     "text": "The order service asks the inventory service to reserve stock for every item.",
+     "clip": "ThreeDeclines.e4.c4faa24858df",
+     "seconds": 2.71
+    },
+    {
+     "key": "e5",
+     "text": "The order service attempts to charge the total to the card via the payment gateway.",
+     "clip": "ThreeDeclines.e5.0c383f23d148",
+     "seconds": 2.71
+    },
+    {
+     "key": "e6",
+     "text": "The payment gateway responds that the transaction was declined.",
+     "clip": "ThreeDeclines.e6.282992d83f6c",
+     "seconds": 2.71
+    },
+    {
+     "key": "e7",
+     "text": "The order service reports the decline reason to the web app.",
+     "clip": "ThreeDeclines.e7.63a442e7ce2d",
+     "seconds": 2.71
+    },
+    {
+     "key": "e8",
+     "text": "Does the customer have payment attempts left? Yes, they have more attempts.",
+     "clip": "ThreeDeclines.e8.f11e2e8c60d3",
+     "seconds": 2.71
+    },
+    {
+     "key": "e9",
+     "text": "The web app asks the customer for another payment method.",
+     "clip": "ThreeDeclines.e9.dff31b284ce8",
+     "seconds": 2.71
+    },
+    {
+     "key": "e10",
+     "text": "The order service returns to the payment step.",
+     "clip": "ThreeDeclines.e10.01fabf338014",
+     "seconds": 2.71
+    },
+    {
+     "key": "e11",
+     "text": "The order service tries to charge the order total to the new card through the payment gateway.",
+     "clip": "ThreeDeclines.e11.149c6febfdee",
+     "seconds": 2.71
+    },
+    {
+     "key": "e12",
+     "text": "The payment gateway says the card is declined.",
+     "clip": "ThreeDeclines.e12.665fa551aeb9",
+     "seconds": 2.71
+    },
+    {
+     "key": "e13",
+     "text": "The order service passes the decline reason back to the web app.",
+     "clip": "ThreeDeclines.e13.6c1ba7e0676a",
+     "seconds": 2.71
+    },
+    {
+     "key": "e14",
+     "text": "Are there payment attempts left? Yes, there are.",
+     "clip": "ThreeDeclines.e14.3cc8b02a48b2",
+     "seconds": 2.71
+    },
+    {
+     "key": "e15",
+     "text": "The web app asks the customer to provide another payment method.",
+     "clip": "ThreeDeclines.e15.b28eac7b956a",
+     "seconds": 2.71
+    },
+    {
+     "key": "e16",
+     "text": "The order service returns to charge the order total again.",
+     "clip": "ThreeDeclines.e16.d97247f63cb7",
+     "seconds": 2.71
+    },
+    {
+     "key": "e17",
+     "text": "The order service tries to charge the order total to the card one more time.",
+     "clip": "ThreeDeclines.e17.a2bcc86a5f4c",
+     "seconds": 2.71
+    },
+    {
+     "key": "e18",
+     "text": "The payment gateway replies that this card is declined too.",
+     "clip": "ThreeDeclines.e18.9d9dff9f64a3",
+     "seconds": 2.71
+    },
+    {
+     "key": "e19",
+     "text": "The order service reports the decline to the web app.",
+     "clip": "ThreeDeclines.e19.d52dcb4455f2",
+     "seconds": 2.71
+    },
+    {
+     "key": "e20",
+     "text": "Does the customer have any attempts left? No, they are all used up.",
+     "clip": "ThreeDeclines.e20.b3570166b3b1",
+     "seconds": 2.71
+    },
+    {
+     "key": "e21",
+     "text": "The order service tells the inventory service to release the reserved stock.",
+     "clip": "ThreeDeclines.e21.c1493a5ab9b8",
+     "seconds": 2.71
+    },
+    {
+     "key": "e22",
+     "text": "The order service marks the order as failed in the web app.",
+     "clip": "ThreeDeclines.e22.a0c1ee6b0348",
+     "seconds": 2.71
+    },
+    {
+     "key": "e23",
+     "text": "The process ends with the payment failed and stock released.",
+     "clip": "ThreeDeclines.e23.58969133d0f0",
+     "seconds": 2.71
+    }
+   ],
+   "GatewayDown": [
+    {
+     "key": "title",
+     "text": "In this scenario, the gateway does not answer when the customer clicks pay on the cart page.",
+     "clip": "GatewayDown.title.cbd854d54098",
+     "seconds": 2.71
+    },
+    {
+     "key": "e0",
+     "text": "The customer submits their cart and payment details through the web app.",
+     "clip": "GatewayDown.e0.50eaf61add39",
+     "seconds": 2.71
+    },
+    {
+     "key": "e1",
+     "text": "Does the web app find that the cart total is zero? No, it does not.",
+     "clip": "GatewayDown.e1.552e1aaa1354",
+     "seconds": 2.71
+    },
+    {
+     "key": "e2",
+     "text": "The web app creates an order from the cart using the order service.",
+     "clip": "GatewayDown.e2.bb37e0ccef72",
+     "seconds": 2.71
+    },
+    {
+     "key": "e3",
+     "text": "Does the order service find that an item is out of stock? No, it does not.",
+     "clip": "GatewayDown.e3.faf5d225490c",
+     "seconds": 2.71
+    },
+    {
+     "key": "e4",
+     "text": "The order service reserves stock for every item in the inventory.",
+     "clip": "GatewayDown.e4.1a0c494c1021",
+     "seconds": 2.71
+    },
+    {
+     "key": "e5",
+     "text": "The order service charges the order total to the card through the payment gateway.",
+     "clip": "GatewayDown.e5.32546c87ebc6",
+     "seconds": 2.71
+    },
+    {
+     "key": "e6",
+     "text": "The payment gateway responds with a timeout.",
+     "clip": "GatewayDown.e6.55d12589fb14",
+     "seconds": 2.71
+    },
+    {
+     "key": "e7",
+     "text": "The order service tells inventory to release the reserved stock.",
+     "clip": "GatewayDown.e7.c9700e22d821",
+     "seconds": 2.71
+    },
+    {
+     "key": "e8",
+     "text": "The order service marks the order as failed and asks the web app to tell the customer to try later.",
+     "clip": "GatewayDown.e8.ef9149b9e599",
+     "seconds": 2.71
+    },
+    {
+     "key": "e9",
+     "text": "The order is failed, no money is taken and the stock is released.",
+     "clip": "GatewayDown.e9.7d436e2ffc8a",
+     "seconds": 2.71
+    }
+   ]
+  }
+ }
+}
