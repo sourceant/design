@@ -39,6 +39,9 @@ Everything from 0.3.0 keeps working unchanged.
 - `SpecRequirements`, the functional requirements list with status filters,
   rule references and scenarios to play. `SpecCode` takes `earlier` to mark
   results that belong to the approved revision
+- `SpecVoice`, one notice for every narration state that leaves a film
+  silent, with Billing, Settings, Narrate or Retry as fits, and
+  `SpecStanding`, the notice that says which requirements reviews check
 
 ### Deprecated
 
