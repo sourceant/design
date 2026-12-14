@@ -36,6 +36,9 @@ Everything from 0.3.0 keeps working unchanged.
 - `SpecReview` lists the spec's questions with Answer beside the findings,
   says when a revision is not reviewed or the review is incomplete and
   offers Review, and takes `readonly`
+- `SpecRequirements`, the functional requirements list with status filters,
+  rule references and scenarios to play. `SpecCode` takes `earlier` to mark
+  results that belong to the approved revision
 
 ### Deprecated
 

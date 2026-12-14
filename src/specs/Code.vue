@@ -10,6 +10,7 @@ import type { SpecCodeLink, SpecRequirement } from './model'
 const props = defineProps<{
   requirement: SpecRequirement
   approved?: boolean
+  earlier?: boolean
   linkTo?: (link: SpecCodeLink) => string | undefined
 }>()
 
@@ -46,7 +47,7 @@ const failed = (one: { result?: { outcome: string } }) => one.result?.outcome ==
         :class="failed(one) ? 'text-destructive' : 'text-success'"
         aria-hidden="true"
       />
-      <span><span class="font-medium text-foreground">{{ LABEL[one.method] }}</span> {{ one.result!.rationale }}<template v-if="one.result!.state === 'needs_review'"> (spec changed since)</template></span>
+      <span><span class="font-medium text-foreground">{{ LABEL[one.method] }}</span> {{ one.result!.rationale }}<template v-if="earlier"> (approved revision)</template><template v-else-if="one.result!.state === 'needs_review'"> (spec changed since)</template></span>
     </p>
   </div>
 </template>
