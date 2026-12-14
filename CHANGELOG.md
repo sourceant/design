@@ -30,6 +30,9 @@ Everything from 0.3.0 keeps working unchanged.
   application that builds its own canvas
 - `useMemoryTypes`, the colours and descriptions of each memory type
 - `--canvas-bg` and `--canvas-dot` tokens, in both themes
+- Spec reader states shared by both applications: whether a spec changed
+  since approval, whether fresh readers reviewed it, what waits on the Open
+  tab, what the film's voice is doing, and whether a revision is read only
 
 ### Deprecated
 

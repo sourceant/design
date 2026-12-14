@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import captured from './fixtures/specs-http.json'
-import { approval, filters, lifecycle, playerSteps, sequenceOf, shown, stateRows, suggestionsFor } from './model'
+import { STATE_LABEL, approval, filters, fromApproval, historical, lifecycle, narrationNotice, openCount, playerSteps, reviewStateOf, revisionNotice, sequenceOf, shown, standing, stateOf, stateRows, suggestionsFor } from './model'
 
 const draft = captured.draft.data
 const approved = captured.approved.data
@@ -87,5 +87,80 @@ describe('a played step', () => {
     const run = ir.runs.find((one) => one.scenario === 'drafts_with_a_link')
     const ask = playerSteps(ir, run).find((one) => one.step === 'ask')
     expect(ask.action).toBe('ask for a spec drafted from a short description')
+  })
+})
+
+describe('reader states captured from core', () => {
+  const states = JSON.parse(readFileSync(new URL('./fixtures/reader-states.json', import.meta.url)))
+  const locked = JSON.parse(readFileSync(new URL('./fixtures/narration-locked-http.json', import.meta.url)))
+  const changed = states.changed.data
+  const loop = JSON.parse(readFileSync(new URL('./fixtures/spec-local-loop.json', import.meta.url))).data
+
+  it('tells a saved spec nobody reviewed from one reviewed with nothing found', () => {
+    expect(reviewStateOf(states.unreviewed.data)).toBe('unreviewed')
+    expect(reviewStateOf(states.reviewed.data)).toBe('reviewed')
+    expect(reviewStateOf(states.incomplete.data)).toBe('incomplete')
+  })
+
+  it('works the review state out the way core does when core leaves it out', () => {
+    for (const name of ['unreviewed', 'reviewed', 'incomplete']) {
+      const { review_state: said, ...rest } = states[name].data
+      expect(reviewStateOf(rest)).toBe(said)
+    }
+    expect(reviewStateOf(loop)).toBe('reviewed')
+  })
+
+  it('counts questions with open findings on the Open tab', () => {
+    expect(openCount(states.unreviewed.data)).toBe(states.unreviewed.data.compiled.questions.length)
+    expect(openCount(states.unreviewed.data)).toBeGreaterThan(0)
+    const blocked = { ...draft, review: { findings: [{ severity: 'blocker', text: 'x' }, { severity: 'nit', text: 'y', resolution: 'fixed' }] } }
+    expect(openCount(blocked)).toBe(1 + draft.compiled.questions.length)
+  })
+
+  it('reads a draft made after approval as changed, in a list and on its page', () => {
+    expect(stateOf(states.changed_list.data[0])).toBe('changed')
+    expect(standing(states.changed_list.data[0])).toEqual({ tone: 'danger', text: '4 failing' })
+    expect(standing({ ...states.changed_list.data[0], summary: { ...states.changed_list.data[0].summary, not_met: 0 } }))
+      .toEqual({ tone: 'warning', text: 'Changed since approval' })
+    expect(stateOf(changed)).toBe('changed')
+    expect(stateOf(captured.approved.data)).toBe('approved')
+    expect(stateOf(draft)).toBe('draft')
+    expect(STATE_LABEL[stateOf(changed)]).toBe('Changed')
+  })
+
+  it('says reviews still check the approved requirements while a change waits', () => {
+    const notice = revisionNotice(changed)
+    expect(notice.tone).toBe('warning')
+    expect(notice.text).toContain('Changed since approval')
+    expect(notice.text).toContain(`still check the requirements approved at revision ${changed.approved_revision.slice(0, 12)}`)
+    expect(revisionNotice(captured.approved.data)).toBe(null)
+    expect(revisionNotice(draft).text).toContain('Read it, then approve')
+  })
+
+  it('marks recorded results as the approved revision\'s on any other revision', () => {
+    expect(fromApproval(changed)).toBe(true)
+    expect(fromApproval(states.historical.data)).toBe(false)
+    expect(fromApproval(captured.approved.data)).toBe(false)
+    expect(fromApproval(draft)).toBe(false)
+  })
+
+  it('reads an older revision as read only', () => {
+    const older = states.historical.data
+    expect(historical(older)).toBe(true)
+    expect(historical(changed)).toBe(false)
+    expect(revisionNotice(older).text).toContain('is the approved revision')
+    expect(revisionNotice(older).text).toContain('read only')
+    expect(states.historical_document.data.revision).toBe(older.revision)
+  })
+
+  it('explains every narration state that leaves the film silent', () => {
+    expect(narrationNotice(locked.data).action).toBe('billing')
+    expect(narrationNotice({ ...locked.data, message: locked.message })).toEqual({ tone: 'info', text: locked.message, action: 'billing' })
+    expect(narrationNotice(states.narration_off.data).action).toBe('settings')
+    expect(narrationNotice(states.approved_narration_off.data.narration).action).toBe('settings')
+    expect(narrationNotice(states.narration_none.data).action).toBe('narrate')
+    expect(narrationNotice({ state: 'running' }).action).toBe(null)
+    expect(narrationNotice({ state: 'failed', error: 'The narration key was refused' })).toEqual({ tone: 'warning', text: 'The narration key was refused', action: 'retry' })
+    expect(narrationNotice({ state: 'ready' })).toBe(null)
   })
 })
