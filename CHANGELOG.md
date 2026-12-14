@@ -33,6 +33,9 @@ Everything from 0.3.0 keeps working unchanged.
 - Spec reader states shared by both applications: whether a spec changed
   since approval, whether fresh readers reviewed it, what waits on the Open
   tab, what the film's voice is doing, and whether a revision is read only
+- `SpecReview` lists the spec's questions with Answer beside the findings,
+  says when a revision is not reviewed or the review is incomplete and
+  offers Review, and takes `readonly`
 
 ### Deprecated
 

@@ -5,7 +5,7 @@ import { CircleCheck, Info, OctagonAlert, TriangleAlert } from 'lucide-vue-next'
 import type { FindingSeverity, SpecFinding, SpecIR } from './model'
 import { SEVERITY_LABEL } from './model'
 
-defineProps<{ finding: SpecFinding, ir?: SpecIR | null, busy?: boolean }>()
+defineProps<{ finding: SpecFinding, ir?: SpecIR | null, busy?: boolean, readonly?: boolean }>()
 const emit = defineEmits<{ fix: [], contest: [] }>()
 
 const LOOK: Record<FindingSeverity, { icon: unknown, card: string, tone: string }> = {
@@ -26,7 +26,7 @@ const TYPE: Record<SpecFinding['type'], string> = { question: 'Unclear', missing
     </div>
     <p class="text-sm leading-6" :class="finding.resolution ? 'text-muted-foreground' : ''">{{ finding.text }}</p>
     <div v-if="finding.resolution" class="text-xs text-muted-foreground">{{ finding.resolution === 'contested' ? 'Contested' : 'Fixed' }}<template v-if="finding.note">: {{ finding.note }}</template></div>
-    <div v-else class="flex gap-2">
+    <div v-else-if="!readonly" class="flex gap-2">
       <Button size="sm" class="h-7" :disabled="busy" @click="emit('fix')">Fix</Button>
       <Button size="sm" variant="ghost" class="h-7 text-muted-foreground" :disabled="busy" @click="emit('contest')">Contest</Button>
     </div>
