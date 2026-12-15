@@ -30,6 +30,18 @@ Everything from 0.3.0 keeps working unchanged.
   application that builds its own canvas
 - `useMemoryTypes`, the colours and descriptions of each memory type
 - `--canvas-bg` and `--canvas-dot` tokens, in both themes
+- Spec reader states shared by both applications: whether a spec changed
+  since approval, whether fresh readers reviewed it, what waits on the Open
+  tab, what the film's voice is doing, and whether a revision is read only
+- `SpecReview` lists the spec's questions with Answer beside the findings,
+  says when a revision is not reviewed or the review is incomplete and
+  offers Review, and takes `readonly`
+- `SpecRequirements`, the functional requirements list with status filters,
+  rule references and scenarios to play. `SpecCode` takes `earlier` to mark
+  results that belong to the approved revision
+- `SpecVoice`, one notice for every narration state that leaves a film
+  silent, with Billing, Settings, Narrate or Retry as fits, and
+  `SpecStanding`, the notice that says which requirements reviews check
 
 ### Deprecated
 

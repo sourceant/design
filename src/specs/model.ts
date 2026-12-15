@@ -99,10 +99,33 @@ export interface SpecSummary {
   approved_at: string | null
   updated_at: string
 }
+export interface SpecOverview {
+  id: string
+  title: string
+  state: 'draft' | 'approved'
+  approved: boolean
+  changed: boolean
+  updated_at: string
+  summary: Partial<Record<SpecStatus, number>>
+  requirements: number
+  questions: number
+  unlinked: number
+  ok: boolean
+}
+export type ReviewState = 'unreviewed' | 'incomplete' | 'reviewed'
+export interface SpecNarration {
+  state: 'ready' | 'running' | 'failed' | 'none' | 'off' | 'locked'
+  revision?: string
+  voice?: string
+  error?: string
+  message?: string
+  runs?: Record<string, { key: string, text: string, clip: string, seconds: number }[]>
+}
 export interface SpecDetail extends SpecSummary {
   revision: string
   source: string
   compiled: SpecIR
+  review_state?: ReviewState
   review: {
     summary?: string
     request?: string
@@ -113,6 +136,9 @@ export interface SpecDetail extends SpecSummary {
     rejected?: number
     unread?: string[]
   }
+}
+export interface SpecApproval extends SpecSummary {
+  narration?: SpecNarration
 }
 export interface SpecHistoryEntry { revision: string, recorded_by: string, recorded_at: string, ok: boolean, errors: number, warnings: number }
 export interface SpecDocument { spec: string, revision: string, approved: boolean, markdown: string }
@@ -367,4 +393,89 @@ export function suggestionsFor(spec: SpecDetail | null | undefined) {
   if (functional(ir).some(one => one.status === 'uncovered' || one.status === 'simulated')) out.push('What has no test yet?')
   if (spec!.approved_revision && functional(ir).some(unlinked)) out.push('Find the code for the unlinked requirements')
   return out.slice(0, 3)
+}
+
+export type ApprovalState = 'draft' | 'approved' | 'changed'
+
+export const STATE_LABEL: Record<ApprovalState, string> = { draft: 'Draft', approved: 'Approved', changed: 'Changed' }
+
+export const STATE_MEANING: Record<ApprovalState, string> = {
+  draft: 'Not approved yet. Nothing checks code against it until it is.',
+  approved: 'Reviews and test runs check code against these requirements.',
+  changed: 'Changed since approval. Reviews and test runs still check the requirements approved before the change.',
+}
+
+export const STATE_TONE: Record<ApprovalState, 'success' | 'warning' | 'secondary'> = { draft: 'secondary', approved: 'success', changed: 'warning' }
+
+export const short = (revision: string | null | undefined) => (revision ?? '').slice(0, 12)
+
+export function stateOf(spec: Partial<SpecOverview & SpecSummary> | null | undefined): ApprovalState {
+  if (!spec) return 'draft'
+  const changed = 'changed' in spec
+    ? !!spec.changed
+    : !!spec.approved_revision && spec.approved_revision !== spec.current_revision
+  if (changed) return 'changed'
+  return spec.state === 'approved' ? 'approved' : 'draft'
+}
+
+export function standing(overview: SpecOverview): { tone: 'danger' | 'warning' | 'success' | 'neutral', text: string } {
+  if (!overview.ok) return { tone: 'danger', text: 'Does not compile' }
+  if (!overview.approved) return { tone: 'warning', text: 'Waiting for approval' }
+  const failing = overview.summary?.not_met ?? 0
+  if (failing) return { tone: 'danger', text: `${failing} failing` }
+  if (overview.changed) return { tone: 'warning', text: 'Changed since approval' }
+  const met = overview.summary?.met ?? 0
+  return { tone: met ? 'success' : 'neutral', text: `${met} of ${overview.requirements} met` }
+}
+
+export const historical = (spec: SpecDetail | null | undefined) =>
+  !!spec && !!spec.revision && spec.revision !== spec.current_revision
+
+export const fromApproval = (spec: SpecDetail | null | undefined) =>
+  !!spec?.approved_revision && spec.revision !== spec.approved_revision
+
+export function revisionNotice(spec: SpecDetail | null | undefined): { tone: 'info' | 'warning', text: string } | null {
+  if (!spec) return null
+  const approved = short(spec.approved_revision)
+  if (historical(spec)) {
+    const which = spec.revision === spec.approved_revision ? 'the approved revision, which reviews and test runs check' : 'an earlier revision'
+    return { tone: 'info', text: `Revision ${short(spec.revision)} is ${which}. It is read only; open the latest to change or approve it.` }
+  }
+  if (spec.state === 'approved') return null
+  const why = approval(spec)
+  const still = approved
+    ? `Reviews and test runs still check the requirements approved at revision ${approved}.`
+    : 'Nothing checks code until it is.'
+  if (why) return { tone: 'warning', text: `${why} before it can be approved. ${still}` }
+  if (approved) return { tone: 'warning', text: `Changed since approval. ${still} Approve this revision to check code against it instead.` }
+  return { tone: 'info', text: 'Read it, then approve. Once approved, reviews and test runs check code against these requirements.' }
+}
+
+export function reviewStateOf(spec: SpecDetail | null | undefined): ReviewState {
+  if (spec?.review_state) return spec.review_state
+  const review = spec?.review ?? {}
+  if (!spec?.compiled?.ok || !Array.isArray(review.findings)) return 'unreviewed'
+  return review.unread?.length ? 'incomplete' : 'reviewed'
+}
+
+export const openCount = (spec: SpecDetail | null | undefined) =>
+  openFindings(spec?.review?.findings).length + (spec?.compiled?.questions?.length ?? 0)
+
+export type NarrationAction = 'billing' | 'settings' | 'narrate' | 'retry'
+
+export function narrationNotice(narration: SpecNarration | null | undefined): { tone: 'info' | 'warning', text: string, action: NarrationAction | null } | null {
+  switch (narration?.state) {
+    case 'locked':
+      return { tone: 'info', text: narration.message || 'Narrated films are not part of this plan.', action: 'billing' }
+    case 'off':
+      return { tone: 'info', text: 'Narration is off, so the films play without a voice. Choose a voice to hear them.', action: 'settings' }
+    case 'none':
+      return { tone: 'info', text: 'The films of this revision have no voice yet.', action: 'narrate' }
+    case 'running':
+      return { tone: 'info', text: 'Voicing the films. Voice plays once every line is recorded.', action: null }
+    case 'failed':
+      return { tone: 'warning', text: narration.error || 'Voicing the films failed.', action: 'retry' }
+    default:
+      return null
+  }
 }
